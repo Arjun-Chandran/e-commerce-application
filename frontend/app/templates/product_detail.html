@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - eCommerce{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="card-title">{{ product.name }}</h2>
+                    
+                    <hr>
+                    
+                    <h4>Description</h4>
+                    <p>{{ product.description if product.description else "No description available" }}</p>
+                    
+                    <h4 class="mt-4">Product Details</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Price:</strong> ${{ product.price }}</li>
+                        <li class="list-group-item"><strong>Stock Available:</strong> {{ product.stock_quantity }}</li>
+                        <li class="list-group-item"><strong>Product ID:</strong> {{ product.id }}</li>
+                        <li class="list-group-item"><strong>Added:</strong> {{ product.created_at }}</li>
+                    </ul>
+
+                    {% if current_user %}
+                    {% if product.stock_quantity > 0 %}
+                    <form method="post" action="/order" class="mt-5">
+                        <div class="mb-3">
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            <label for="quantity" class="form-label">Quantity:</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" min="1" max="{{ product.stock_quantity }}" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg">Place Order</button>
+                    </form>
+                    {% else %}
+                    <div class="alert alert-danger mt-5">
+                        This product is currently out of stock.
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <div class="alert alert-warning mt-5">
+                        Please <a href="/login">login</a> or <a href="/register">register</a> to place an order.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5>Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Product Price:</strong> ${{ product.price }}</p>
+                    <p><strong>In Stock:</strong> <span class="badge bg-{% if product.stock_quantity > 0 %}success{% else %}danger{% endif %}">{{ "Yes" if product.stock_quantity > 0 else "No" }}</span></p>
+                    {% if current_user and product.stock_quantity > 0 %}
+                    <p class="text-muted">Use the form on the left to place your order.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="/products" class="btn btn-secondary">Back to Products</a>
+    </div>
+</div>
+{% endblock %}
