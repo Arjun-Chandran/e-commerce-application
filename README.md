@@ -4,7 +4,7 @@ A complete microservices-based e-commerce application built with FastAPI, MySQL,
 
 ## Architecture
 
-!images/(image.png)
+![eCommerce Microservices Application](images/image.png)
 
 The application consists of the following services:
 
