@@ -4,6 +4,8 @@ A complete microservices-based e-commerce application built with FastAPI, MySQL,
 
 ## Architecture
 
+!images/(image.png)
+
 The application consists of the following services:
 
 - **Frontend**: Web interface built with FastAPI, Jinja2 templates, and Bootstrap
